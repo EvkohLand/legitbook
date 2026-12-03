@@ -65,6 +65,9 @@ jobs:
       - name: taille-demande
         if: ${{ !cancelled() }}
         run: node juge/outils/controle.mjs taille-demande $ARGS
+      - name: preuves
+        if: ${{ !cancelled() }}
+        run: node juge/outils/controle.mjs preuves $ARGS
       - name: sans-surprise
         if: ${{ !cancelled() }}
         run: node juge/outils/controle.mjs sans-surprise $ARGS

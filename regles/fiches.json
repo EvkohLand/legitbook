@@ -5,5 +5,5 @@
   "etats": ["actif", "retire"],
   "genres": ["guide", "video", "forum", "officiel", "presse", "encyclopedie", "collection"],
   "langues": ["de", "en", "es", "fr", "id", "it", "ja", "nl", "pl", "pt", "ru", "th", "tr", "uk", "vi", "zh"],
-  "limites": { "titre": 70, "texte": 700, "phrase": 220, "exceptions": 300, "legende": 100, "alt": 120, "photoOctets": 350000, "photoCoteMin": 250, "photoCoteMax": 1600, "fichierOctets": 20000, "fichesParDemande": 10, "motsCopies": 12 }
+  "limites": { "titre": 70, "texte": 700, "phrase": 220, "exceptions": 300, "argument": 700, "argumentMin": 80, "legende": 100, "alt": 120, "photoOctets": 350000, "photoCoteMin": 250, "photoCoteMax": 1600, "fichierOctets": 20000, "fichesParDemande": 10, "motsCopies": 12 }
 }
