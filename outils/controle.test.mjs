@@ -1,5 +1,6 @@
 // Each rule is tried on a good and on a bad example.
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -87,11 +88,30 @@ test("photos refuse : mauvais format, doublon, taille, ajout caché", async () =
   assert.match((await lance("photos", { [p]: Buffer.concat([b, Buffer.from("cache")]) })).join(), /ajoutées/);
   assert.match((await lance("photos", { [p]: Buffer.from("faux") })).join(), /illisible/);
 });
+test("photos refuse : second bloc caché", async () => {
+  const b = await image().toBuffer(), bis = Buffer.concat([b, b.subarray(12)]);
+  bis.writeUInt32LE(bis.length - 8, 4);
+  assert.match((await lance("photos", { "marques/test/photos/TST-P0001.webp": bis })).join(), /ajoutées/);
+});
 refuse("e-mail", "vie-privee", { [rp]: repere({ texte: "Écrire à moi@exemple.fr" }) }, /e-mail/);
 refuse("téléphone", "vie-privee", { [rp]: repere({ texte: "Appelez le 06 12 34 56 78" }) }, /téléphone/);
 refuse("adresse", "vie-privee", { [rp]: repere({ texte: "Au 12 rue des Lilas" }) }, /postale/);
 refuse("Vinted", "vie-privee", { "sources/SRC-0001.yml": source(1, { adresse: "https://www.vinted.fr/x" }) }, /vente/);
 refuse("article en vente", "vie-privee", { "sources/SRC-0001.yml": source(1, { adresse: "https://boutique.example/fr/products/polo" }) }, /article en vente/);
+refuse("vente cachée par un codage", "vie-privee", { "sources/SRC-0001.yml": `adresse: "https://www.vin\\x74ed.fr/x"\n` }, /vente/);
+refuse("chemin de vente codé", "vie-privee", { "sources/SRC-0001.yml": source(1, { adresse: "https://boutique.example/%70roducts/polo" }) }, /article en vente/);
+for (const a of ["http://site1.example/g", "https://127.0.0.1/g", "https://localhost/g", "https://x.internal/g", "https://a:b@site1.example/", "https://[::1]/g", "https://site1.example:8443/"])
+  refuse(`adresse ${a}`, "fiches", { "sources/SRC-0001.yml": source(1, { adresse: a }) }, /adresse/);
+refuse("photo changée sous une fiche relue", "relecture", { "marques/test/photos/TST-P0001.webp": await image("#993366").toBuffer() }, /relu: non/, { avecBase: true });
+refuse("source changée sous une fiche relue", "relecture", { "sources/SRC-0001.yml": source(1, { titre: "Autre" }) }, /relu: non/, { avecBase: true });
+test("rangement refuse : sous-module caché", async () => {
+  const d = await depot(), g = (...a) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@t.invalid", ...a], { cwd: d });
+  g("init", "-q"); g("add", "-A");
+  g("update-index", "--add", "--cacheinfo", `160000,${"a".repeat(40)},marques/cache`);
+  g("commit", "-qm", "x");
+  assert.match((await controler(["rangement"], { depot: d })).rangement.join(), /type de fichier interdit/);
+  rmSync(d, { recursive: true });
+});
 refuse("clé", "vie-privee", { "README.md": `gh${"p_"}abcdefghijklmnop1234` }, /clé/);
 refuse("passage recopié", "copie", { "marques/test/reperes/TST-0002.yml": repere({ id: "TST-0002", texte: `Avant. ${repere().texte} Un bouton à deux trous est courant sur le polo classique.` }), [rp]: repere({ texte: `${repere().texte} Un bouton à deux trous est courant sur le polo classique.` }) }, /même passage/);
 refuse("deux marques", "taille-demande", { [rp]: repere({ titre: "x" }), "marques/autre/marque.yml": marque({ id: "AUT" }) }, /une seule marque/, { avecBase: true });
