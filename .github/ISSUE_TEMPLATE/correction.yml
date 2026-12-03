@@ -11,7 +11,7 @@ body:
     id: texte
     attributes: { label: "Votre message" }
     validations: { required: true }
-  - type: input
+  - type: textarea
     id: source
-    attributes: { label: "Adresse d'une source" }
-    validations: { required: false }
+    attributes: { label: "Vos preuves (sources, photos)" }
+    validations: { required: true }

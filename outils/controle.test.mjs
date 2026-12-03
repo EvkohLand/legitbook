@@ -118,6 +118,21 @@ refuse("deux marques", "taille-demande", { [rp]: repere({ titre: "x" }), "marque
 refuse("onze fiches", "taille-demande", Object.fromEntries([...Array(11)].map((_, i) => [`sources/SRC-1${String(i).padStart(3, "0")}.yml`, source(3)])), /11 fiches/, { avecBase: true });
 refuse("contrôles modifiés", "sans-surprise", { ".github/workflows/controle.yml": "x" }, /réservé/, { avecBase: true });
 refuse("README modifié", "sans-surprise", { "README.md": "pub" }, /réservé/, { avecBase: true });
+const argument = "Je possède trois polos achetés neufs. Les trois portent ce même détail, visible sur les deux photos.";
+const deux = { photos: ["TST-P0001", "TST-P0002"], sources: [], confiance: "a-croiser", relu: "non" };
+refuse("sans source ni argument", "preuves", { [rp]: repere(deux) }, /argument/);
+refuse("argument avec une seule photo", "preuves", { [rp]: repere({ ...deux, photos: ["TST-P0001"], argument }) }, /deux photos/);
+refuse("sans source mais « accord »", "preuves", { [rp]: repere({ ...deux, confiance: "accord", argument }) }, /a-croiser/);
+refuse("nouvelle fiche sans photo", "preuves", { "marques/test/reperes/TST-0002.yml": repere({ id: "TST-0002", photos: [] }) }, /une photo/, { avecBase: true });
+refuse("photos retirées d'une fiche", "preuves", { [rp]: repere({ photos: [] }) }, /garder au moins une photo/, { avecBase: true });
+test("preuves accepte un argument avec deux photos", async () => {
+  const m = { "marques/test/reperes/TST-0002.yml": repere({ ...deux, id: "TST-0002", argument }) };
+  assert.deepEqual(await lance("preuves", m, { avecBase: true }), []);
+  assert.deepEqual(await lance("fiches", m), []);
+});
+refuse("toutes les sources retirées", "preuves", { [rp]: repere({ ...deux, argument }) }, /toutes les sources/, { avecBase: true });
+refuse("preuves ôtées en retirant la fiche", "preuves", { [rp]: repere({ photos: [], sources: [], etat: { retire: "essai" } }) }, /garder au moins une photo/, { avecBase: true });
+refuse("fiche supprimée", "sans-surprise", { [rp]: null }, /on ne supprime pas/, { avecBase: true });
 refuse("cases non cochées", "demande", {}, /non cochée/, { corps: corpsOk.replace("[x] a", "[ ] a") });
 refuse("corps vide", "demande", {}, /vide/, { corps: "" });
 test("une fiche pas encore relue peut être publiée", async () => assert.deepEqual(await lance("relecture", { [rp]: repere({ relu: "non" }) }, { public: true }), []));

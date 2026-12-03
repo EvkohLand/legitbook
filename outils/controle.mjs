@@ -83,7 +83,7 @@ const CASES = {
     id: motif(/^[A-Z]{3}-\d{4}$/, "numéro"), type: une(R.types),
     vetements: (v) => Array.isArray(v) && v.length && v.every((x) => R.vetements.includes(x)) ? null : `liste parmi : ${R.vetements.join(", ")}`,
     titre: txt(L.titre), texte: txt(L.texte), confiance: une(R.confiances), exceptions: txt(L.exceptions),
-    epoque, sources: liste(/^SRC-\d{4}$/, 1), photos: liste(/^[A-Z]{3}-P\d{4}$/),
+    epoque, sources: liste(/^SRC-\d{4}$/), photos: liste(/^[A-Z]{3}-P\d{4}$/),
     relu: (v) => v === "non" || typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? null : "« non » ou date AAAA-MM-JJ", etat,
   },
   photo: {
@@ -100,9 +100,11 @@ const CASES = {
     parties: (v) => Array.isArray(v) && v.length && v.every((p) => p && Object.keys(p).sort().join() === "cle,reperes,titre" && /^[a-z-]+$/.test(p.cle) && texteOk(p.titre, 60) && !liste(/^[A-Z]{3}-\d{4}$/, 1)(p.reperes)) ? null : "liste de { cle, titre, reperes }",
   },
 };
+// Optional: the reasoning behind what someone knows first-hand.
+const LIBRES = { repere: { argument: txt(L.argument) } };
 const sorte = (f) => REPERE.test(f) ? "repere" : PHOTO.test(f) ? "photo" : f.startsWith("sources/") ? "source" : MARQUE.test(f) ? "marque" : null;
 const textes = (f, d) => {
-  const c = { repere: ["titre", "texte", "exceptions"], photo: ["legende", "alt", "auteur"], source: ["titre"], marque: ["nom", "resume"] }[sorte(f)] ?? [];
+  const c = { repere: ["titre", "texte", "exceptions", "argument"], photo: ["legende", "alt", "auteur"], source: ["titre"], marque: ["nom", "resume"] }[sorte(f)] ?? [];
   const t = c.filter((k) => typeof d?.[k] === "string").map((k) => d[k]);
   if (sorte(f) === "marque") for (const p of d?.parties ?? []) if (typeof p?.titre === "string") t.push(p.titre);
   if (typeof d?.etat?.retire === "string") t.push(d.etat.retire);
@@ -146,8 +148,8 @@ export const REGLES = {
       const s = sorte(f);
       if (!s) continue;
       if (!x || typeof x !== "object" || Array.isArray(x)) { e.push(`${f} : fiche vide`); continue; }
-      const c = CASES[s];
-      for (const k of Object.keys(x)) if (!Object.hasOwn(c, k)) e.push(`${f} : case inconnue « ${k} »`);
+      const c = CASES[s], libre = LIBRES[s] ?? {};
+      for (const k of Object.keys(x)) if (Object.hasOwn(libre, k)) { const r = libre[k](x[k]); if (r) e.push(`${f} : ${k}, ${r}`); } else if (!Object.hasOwn(c, k)) e.push(`${f} : case inconnue « ${k} »`);
       for (const k of Object.keys(c)) {
         if (!Object.hasOwn(x, k)) { e.push(`${f} : case manquante « ${k} »`); continue; }
         const r = c[k](x[k]); if (r) e.push(`${f} : ${k}, ${r}`);
@@ -283,8 +285,31 @@ export const REGLES = {
     const n = c.filter((f) => f.endsWith(".yml")).length;
     return [...(marques.size > 1 ? ["une seule marque par demande"] : []), ...(n > L.fichesParDemande ? [`${n} fiches, ${L.fichesParDemande} au plus par demande`] : [])];
   },
+  // Nothing may rest on somebody's word alone: sources, or an argument with several photos.
+  preuves({ d, base }) {
+    const c = base ? new Set(changes(d, base)) : null, e = [];
+    for (const [f, x] of vus(d)) {
+      if (sorte(f) !== "repere") continue;
+      const n = (v) => (Array.isArray(v) ? v.length : 0), avant = base?.fiches.get(f), change = c?.has(f);
+      // Checked on withdrawn notes too: proof must not vanish by withdrawing, then restoring.
+      if (change && n(avant?.photos) && !n(x.photos)) e.push(`${f} : il faut garder au moins une photo`);
+      if (change && n(avant?.sources) && !n(x.sources)) e.push(`${f} : on ne retire pas toutes les sources`);
+      if (x.etat !== "actif") continue;
+      if (!n(x.sources)) {
+        if (String(x.argument ?? "").length < L.argumentMin) e.push(`${f} : sans source, remplir « argument » (${L.argumentMin} caractères au moins)`);
+        if (n(x.photos) < 2) e.push(`${f} : sans source, il faut au moins deux photos`);
+        if (x.confiance !== "a-croiser") e.push(`${f} : sans source, la confiance est « a-croiser »`);
+      }
+      // Active notes older than this rule may still wait for their photo; new or restored ones may not.
+      if (change && !n(x.photos) && avant?.etat !== "actif") e.push(`${f} : il faut au moins une photo`);
+    }
+    return e;
+  },
   "sans-surprise"({ d, base, interne }) {
     if (!base || interne) return [];
+    const la = new Set(d.fichiers.map((x) => x.f));
+    const perdus = base.fichiers.filter((x) => CONTENU.test(x.f) && !la.has(x.f)).map((x) => `${x.f} : on ne supprime pas, on met etat: { retire: raison }`);
+    if (perdus.length) return perdus;
     return changes(d, base).filter((f) => !CONTENU.test(f)).map((f) => `${f} : réservé aux propriétaires du dépôt`);
   },
   demande({ corps }) {

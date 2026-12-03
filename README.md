@@ -10,6 +10,10 @@ Ce projet est indépendant. Il n'est lié à aucune des marques citées et n'aut
 
 **À savoir :** les premiers guides ont été préparés avec une IA et ne sont **pas encore relus**. Ils peuvent contenir des erreurs. Une fiche relue porte une date dans la case `relu`, sinon elle dit `non`. Vos corrections sont les bienvenues.
 
+## Contribuer
+
+Tout le monde peut proposer une modification. **Un mainteneur l'approuve toujours avant publication.** Nous préférons peu de fiches, bien prouvées, à beaucoup de fiches fragiles. Le guide : [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Où trouver quoi
 
 | Dossier | Contenu |
