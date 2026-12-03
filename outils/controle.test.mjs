@@ -126,10 +126,11 @@ refuse("sans source mais « accord »", "preuves", { [rp]: repere({ ...deux, con
 refuse("nouvelle fiche sans photo", "preuves", { "marques/test/reperes/TST-0002.yml": repere({ id: "TST-0002", photos: [] }) }, /une photo/, { avecBase: true });
 refuse("photos retirées d'une fiche", "preuves", { [rp]: repere({ photos: [] }) }, /une photo/, { avecBase: true });
 test("preuves accepte un argument avec deux photos", async () => {
-  const m = { [rp]: repere({ ...deux, argument }) };
+  const m = { "marques/test/reperes/TST-0002.yml": repere({ ...deux, id: "TST-0002", argument }) };
   assert.deepEqual(await lance("preuves", m, { avecBase: true }), []);
   assert.deepEqual(await lance("fiches", m), []);
 });
+refuse("toutes les sources retirées", "preuves", { [rp]: repere({ ...deux, argument }) }, /toutes les sources/, { avecBase: true });
 refuse("fiche supprimée", "sans-surprise", { [rp]: null }, /on ne supprime pas/, { avecBase: true });
 refuse("cases non cochées", "demande", {}, /non cochée/, { corps: corpsOk.replace("[x] a", "[ ] a") });
 refuse("corps vide", "demande", {}, /vide/, { corps: "" });
