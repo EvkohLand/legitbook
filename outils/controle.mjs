@@ -1,5 +1,6 @@
 // One command for every rule: `npm run controle` (locally and on GitHub).
 // Usage: node outils/controle.mjs [rule|tout] [--depot PATH] [--base PATH] [--corps FILE] [--interne]
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, lstatSync, readdirSync, readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
@@ -61,8 +62,13 @@ const liste = (re, min = 0) => (v) =>
   Array.isArray(v) && v.length >= min && v.every((x) => typeof x === "string" && re.test(x)) && new Set(v).size === v.length
     ? null : `liste de numéros sans doublon (${min} au moins) attendue`;
 const https = (v) => {
-  try { const u = new URL(v); return u.protocol === "https:" || u.protocol === "http:" ? (u.username ? "adresse avec identifiant" : null) : "adresse web attendue"; }
-  catch { return "adresse web attendue"; }
+  try {
+    const u = new URL(v);
+    if (u.protocol !== "https:") return "adresse https attendue";
+    if (u.username || u.password) return "adresse avec identifiant";
+    if (u.port || !/^([a-z0-9-]+\.)+[a-z][a-z0-9-]*$/.test(u.hostname) || /\.(local|internal|localhost|lan|home|arpa)$/.test(u.hostname)) return "site public attendu";
+    return null;
+  } catch { return "adresse web attendue"; }
 };
 const annee = (v) => Number.isInteger(v) && v >= 1933 && v <= new Date().getFullYear();
 const epoque = (v) =>
@@ -106,9 +112,27 @@ const domaine = (a) => { try { return new URL(a).hostname.replace(/^www\./, "");
 const empreinte = (p) => createHash("sha256").update(readFileSync(p)).digest("hex");
 const vus = (d) => [...d.fiches].filter(([, x]) => x && typeof x === "object");
 
+// The git tree too: a submodule is an empty folder on disk, so the files alone do not show it.
+function arbre(depot) {
+  if (!existsSync(join(depot, ".git"))) return [];
+  return execFileSync("git", ["ls-tree", "-r", "-z", "HEAD"], { cwd: depot, encoding: "utf8", maxBuffer: 2e7 })
+    .split("\0").filter(Boolean).flatMap((l) => {
+      const [tete, f] = l.split("\t");
+      if (!tete.startsWith("100644 ")) return [`${f} : type de fichier interdit`];
+      return PERMIS.some((re) => re.test(f)) ? [] : [`${f} : emplacement ou nom interdit`];
+    });
+}
+// Every string of a note, as read by YAML, plus the decoded form of web addresses.
+function chaines(v) {
+  if (typeof v === "string") {
+    try { const h = new URL(v).href; return [v, h, decodeURIComponent(h)]; } catch { return [v]; }
+  }
+  return v && typeof v === "object" ? Object.entries(v).flatMap(([k, x]) => [k, ...chaines(x)]) : [];
+}
+
 export const REGLES = {
   rangement({ d }) {
-    const e = [];
+    const e = [...arbre(d.depot)];
     for (const x of d.fichiers) {
       if (x.lien) e.push(`${x.f} : lien symbolique interdit`);
       else if (!PERMIS.some((re) => re.test(x.f))) e.push(`${x.f} : emplacement ou nom interdit`);
@@ -236,7 +260,8 @@ export const REGLES = {
     for (const x of d.fichiers) {
       if (x.lien || x.taille > 2e6 || x.f.endsWith(".webp") || /^(outils\/|package-lock\.json$|LICENSE)/.test(x.f)) continue;
       const t = readFileSync(x.p, "utf8");
-      for (const [re, quoi] of M) if (re.test(t)) e.push(`${x.f} : ${quoi}`);
+      const lu = [t, ...chaines(d.fiches.get(x.f))];
+      for (const [re, quoi] of M) if (lu.some((y) => re.test(y))) e.push(`${x.f} : ${quoi}`);
     }
     return e;
   },
@@ -277,7 +302,11 @@ export const REGLES = {
   relecture({ d, base, interne }) {
     if (!base || interne) return [];
     const c = new Set(changes(d, base));
-    return vus(d).filter(([f, x]) => sorte(f) === "repere" && c.has(f) && x.relu !== "non")
+    // A note that cites a changed photo or source is no longer the one that was read.
+    const touche = (f, x) => c.has(f)
+      || (x.photos ?? []).some?.((n) => ["yml", "webp"].some((t) => c.has(`marques/${f.split("/")[1]}/photos/${n}.${t}`)))
+      || (x.sources ?? []).some?.((n) => c.has(`sources/${n}.yml`));
+    return vus(d).filter(([f, x]) => sorte(f) === "repere" && x.relu !== "non" && touche(f, x))
       .map(([f]) => `${f} : mettre relu: non, un propriétaire mettra la date`);
   },
   apercu({ d, sortie }) {

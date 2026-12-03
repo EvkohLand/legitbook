@@ -31,7 +31,8 @@ const morts = [];
 for (const [f, x] of lire(new URL("..", import.meta.url).pathname.replace(/\/$/, ""), true).fiches) {
   if (!f.startsWith("sources/") || x.etat !== "actif") continue;
   try {
-    const r = await fetch(x.adresse, { signal: AbortSignal.timeout(15000) });
+    // A redirect is an answer too: never follow it, it could lead to a private machine.
+    const r = await fetch(x.adresse, { redirect: "manual", signal: AbortSignal.timeout(15000) });
     await r.body?.cancel();
     if (r.status === 404 || r.status === 410) morts.push(`- ${x.id} : ${r.status}`);
   } catch { morts.push(`- ${x.id} : ne répond pas`); }
