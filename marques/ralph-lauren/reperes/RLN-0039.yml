@@ -1,0 +1,19 @@
+id: RLN-0039
+type: achat
+vetements:
+  - tous
+titre: "Croisez toujours plusieurs indices"
+texte: "Logo, boutons, tissu, coutures et étiquettes doivent raconter la même chose. Un détail seul ne suffit jamais. En cas de doute, demandez un autre avis."
+confiance: accord
+exceptions: "aucune connue"
+epoque: inconnue
+sources:
+  - SRC-0030
+  - SRC-0032
+  - SRC-0040
+photos:
+  - RLN-P0025
+  - RLN-P0019
+  - RLN-P0015
+relu: non
+etat: actif

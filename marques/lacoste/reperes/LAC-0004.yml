@@ -1,0 +1,19 @@
+id: LAC-0004
+type: crocodile
+vetements:
+  - tous
+titre: Le crocodile peut être imprimé ou en relief
+texte: Un crocodile imprimé ou en relief ne suffit pas à conclure. Nos pièces montrent plusieurs méthodes.
+confiance: a-croiser
+exceptions: Comparez avec le même modèle.
+epoque: inconnue
+sources:
+  - SRC-0010
+  - SRC-0021
+photos:
+  - LAC-P0006
+  - LAC-P0007
+  - LAC-P0008
+  - LAC-P0009
+relu: non
+etat: actif

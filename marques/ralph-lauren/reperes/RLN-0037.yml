@@ -1,0 +1,17 @@
+id: RLN-0037
+type: ligne
+vetements:
+  - tous
+titre: "Une réédition peut ressembler à l'ancien"
+texte: "Des modèles célèbres des années 1990 sont revenus en 2018. Comparez toutes les étiquettes avant de donner une date."
+confiance: accord
+exceptions: "aucune connue"
+epoque: inconnue
+sources:
+  - SRC-0038
+  - SRC-0043
+  - SRC-0048
+photos:
+  - RLN-P0033
+relu: non
+etat: actif

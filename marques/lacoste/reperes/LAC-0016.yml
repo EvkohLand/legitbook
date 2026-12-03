@@ -1,0 +1,15 @@
+id: LAC-0016
+type: coupe
+vetements:
+  - polo
+titre: Un texte peut figurer sur la manche
+texte: Notre polo ancien porte le nom brodé sur la manche. Un texte à cet endroit ne suffit pas à conclure.
+confiance: a-croiser
+exceptions: Observation faite sur une pièce.
+epoque: inconnue
+sources:
+  - SRC-0015
+photos:
+  - LAC-P0022
+relu: non
+etat: actif

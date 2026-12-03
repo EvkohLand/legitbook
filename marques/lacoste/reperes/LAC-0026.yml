@@ -1,0 +1,15 @@
+id: LAC-0026
+type: etiquette-interieure
+vetements:
+  - pull
+titre: La taille doit concorder
+texte: Dans une vidéo, le pull original porte la même taille au col et à l'intérieur.
+confiance: a-croiser
+exceptions: Toutes les étiquettes intérieures ne donnent pas la taille.
+epoque: inconnue
+sources:
+  - SRC-0028
+photos:
+  - LAC-P0038
+relu: non
+etat: actif

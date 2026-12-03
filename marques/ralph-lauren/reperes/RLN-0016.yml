@@ -1,0 +1,18 @@
+id: RLN-0016
+type: coupe
+vetements:
+  - polo
+titre: "Le dos peut être plus long"
+texte: "Beaucoup de polos ont un dos plus long que le devant. C'est fréquent, mais une de nos photos montre un bas presque droit."
+confiance: a-croiser
+exceptions: "La règle ne vaut pas pour tous les modèles."
+epoque: inconnue
+sources:
+  - SRC-0029
+  - SRC-0033
+  - SRC-0048
+photos:
+  - RLN-P0021
+  - RLN-P0023
+relu: non
+etat: actif

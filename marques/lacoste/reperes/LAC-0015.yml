@@ -1,0 +1,18 @@
+id: LAC-0015
+type: coupe
+vetements:
+  - polo
+titre: La fente change selon le modèle
+texte: Un guide annonce 1,5 cm de fente. Un article décrit un dos plus long chez Izod. Nos pièces montrent plusieurs formes.
+confiance: desaccord
+exceptions: Le modèle et l'époque comptent.
+epoque: inconnue
+sources:
+  - SRC-0016
+  - SRC-0017
+  - SRC-0025
+photos:
+  - LAC-P0020
+  - LAC-P0021
+relu: non
+etat: actif

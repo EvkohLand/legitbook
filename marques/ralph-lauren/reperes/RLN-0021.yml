@@ -1,0 +1,22 @@
+id: RLN-0021
+type: etiquette-col
+vetements:
+  - polo
+  - pull
+  - chemise
+titre: "La taille à part est fréquente"
+texte: "Une petite étiquette de taille peut être cousue à côté du nom. Son absence ne suffit pas : la taille peut être imprimée ou placée ailleurs."
+confiance: a-croiser
+exceptions: "Les t-shirts imprimés, les shorts et d'autres lignes changent de place."
+epoque: inconnue
+sources:
+  - SRC-0029
+  - SRC-0033
+  - SRC-0035
+  - SRC-0048
+photos:
+  - RLN-P0024
+  - RLN-P0027
+  - RLN-P0034
+relu: non
+etat: actif

@@ -1,0 +1,20 @@
+id: RLN-0014
+type: maille
+vetements:
+  - polo
+  - pull
+titre: "Le tissu a de la tenue"
+texte: "Touchez la pièce et regardez la maille de près. Elle doit paraître régulière et ne pas être anormalement mince."
+confiance: accord
+exceptions: "Le lin, le jersey, le sport et les pièces usées sont naturellement différents."
+epoque: inconnue
+sources:
+  - SRC-0029
+  - SRC-0030
+  - SRC-0032
+  - SRC-0035
+photos:
+  - RLN-P0019
+  - RLN-P0020
+relu: non
+etat: actif

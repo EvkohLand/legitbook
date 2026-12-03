@@ -1,0 +1,17 @@
+id: RLN-0024
+type: etiquette-interieure
+vetements:
+  - tous
+titre: "L'étiquette intérieure change"
+texte: "Elle peut être bleue ou blanche et porter plusieurs langues. Vérifiez que la matière indiquée correspond bien au vêtement."
+confiance: a-croiser
+exceptions: "Les étiquettes changent selon le pays, la ligne et l'époque."
+epoque: inconnue
+sources:
+  - SRC-0035
+  - SRC-0040
+photos:
+  - RLN-P0037
+  - RLN-P0038
+relu: non
+etat: actif

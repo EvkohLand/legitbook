@@ -1,0 +1,18 @@
+id: RLN-0013
+type: couture
+vetements:
+  - chemise
+  - polo
+titre: "Regardez où les motifs se rejoignent"
+texte: "Sur une pièce rayée ou à carreaux, observez la patte de boutonnage et la poche. Un motif bien raccordé est bon signe."
+confiance: a-croiser
+exceptions: "Le raccord dépend du modèle et de la place de la couture."
+epoque: inconnue
+sources:
+  - SRC-0032
+  - SRC-0035
+photos:
+  - RLN-P0002
+  - RLN-P0015
+relu: non
+etat: actif

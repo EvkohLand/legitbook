@@ -1,0 +1,15 @@
+id: RLN-0010
+type: bouton
+vetements:
+  - jean
+titre: "Le bouton du jean peut porter le nom"
+texte: "Sur un jean, le bouton métallique peut être marqué. Vérifiez que les lettres sont lisibles et que le rivet tient bien. Notre exemple montre le nom et une date."
+confiance: a-croiser
+exceptions: "Tous les jeans et toutes les lignes ne portent pas ce bouton."
+epoque: inconnue
+sources:
+  - SRC-0040
+photos:
+  - RLN-P0018
+relu: non
+etat: actif

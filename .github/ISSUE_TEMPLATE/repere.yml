@@ -1,0 +1,17 @@
+name: Ajouter un repère
+description: Vous connaissez un repère utile.
+title: "Repère : "
+labels: ["repere"]
+body:
+  - type: input
+    id: fiche
+    attributes: { label: "Fiche ou marque", placeholder: "LAC-0001" }
+    validations: { required: true }
+  - type: textarea
+    id: texte
+    attributes: { label: "Votre message" }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: "Adresse d'une source" }
+    validations: { required: true }

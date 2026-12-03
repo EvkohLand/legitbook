@@ -1,0 +1,74 @@
+id: RLN
+nom: Ralph Lauren
+resume: "Des repères simples pour regarder une pièce Ralph Lauren. Un seul détail ne suffit jamais. Guide indépendant, sans lien avec Ralph Lauren."
+parties:
+  - cle: logo
+    titre: "Le logo"
+    reperes:
+      - RLN-0001
+      - RLN-0002
+      - RLN-0003
+      - RLN-0004
+      - RLN-0005
+      - RLN-0006
+  - cle: bouton
+    titre: "Les boutons"
+    reperes:
+      - RLN-0007
+      - RLN-0008
+      - RLN-0009
+      - RLN-0010
+  - cle: couture
+    titre: "Les coutures"
+    reperes:
+      - RLN-0011
+      - RLN-0012
+      - RLN-0013
+  - cle: maille
+    titre: "La maille et le tissu"
+    reperes:
+      - RLN-0014
+      - RLN-0015
+  - cle: coupe
+    titre: "La coupe"
+    reperes:
+      - RLN-0016
+      - RLN-0017
+      - RLN-0018
+  - cle: etiquette-col
+    titre: "L'étiquette du col"
+    reperes:
+      - RLN-0019
+      - RLN-0020
+      - RLN-0021
+      - RLN-0022
+      - RLN-0023
+  - cle: etiquette-interieure
+    titre: "L'étiquette intérieure"
+    reperes:
+      - RLN-0024
+      - RLN-0025
+      - RLN-0026
+      - RLN-0027
+  - cle: fermeture
+    titre: "Les fermetures"
+    reperes:
+      - RLN-0028
+  - cle: ligne
+    titre: "Les lignes"
+    reperes:
+      - RLN-0029
+      - RLN-0030
+      - RLN-0031
+      - RLN-0032
+      - RLN-0033
+      - RLN-0034
+      - RLN-0035
+      - RLN-0036
+      - RLN-0037
+  - cle: achat
+    titre: "L'achat"
+    reperes:
+      - RLN-0038
+      - RLN-0039
+      - RLN-0040

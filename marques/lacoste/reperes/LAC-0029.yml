@@ -1,0 +1,15 @@
+id: LAC-0029
+type: accessoire
+vetements:
+  - chaussure
+titre: Comparez l'étiquette et la boîte
+texte: La référence de la languette doit correspondre à celle de la boîte selon un guide.
+confiance: a-croiser
+exceptions: La boîte peut manquer ou être copiée.
+epoque: inconnue
+sources:
+  - SRC-0003
+  - SRC-0023
+photos: []
+relu: non
+etat: actif

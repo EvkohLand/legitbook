@@ -1,0 +1,17 @@
+id: RLN-0018
+type: coupe
+vetements:
+  - tous
+titre: "La taille seule ne dit rien"
+texte: "Les guides ne sont pas d'accord : certaines pièces taillent grand, d'autres juste. Le nom de la coupe change aussi la largeur."
+confiance: desaccord
+exceptions: "Un lavage ou une retouche change les mesures."
+epoque: inconnue
+sources:
+  - SRC-0030
+  - SRC-0035
+  - SRC-0037
+photos:
+  - RLN-P0026
+relu: non
+etat: actif

@@ -1,0 +1,19 @@
+id: RLN-0009
+type: bouton
+vetements:
+  - polo
+  - chemise
+titre: "Le fil en croix est un petit indice"
+texte: "Des guides citent un bouton cousu en croix. C'est utile à regarder, mais un bouton recousu n'a plus forcément le même fil."
+confiance: a-croiser
+exceptions: "Les boutons à tige ou à deux trous ne suivent pas cette règle."
+epoque: inconnue
+sources:
+  - SRC-0029
+  - SRC-0030
+  - SRC-0033
+  - SRC-0048
+photos:
+  - RLN-P0015
+relu: non
+etat: actif

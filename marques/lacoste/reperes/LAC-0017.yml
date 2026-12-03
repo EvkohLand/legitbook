@@ -1,0 +1,17 @@
+id: LAC-0017
+type: etiquette-col
+vetements:
+  - polo
+titre: Des tailles souvent en chiffres
+texte: Le polo homme porte souvent une taille en chiffres.
+confiance: accord
+exceptions: Izod et les doubles tailles récentes utilisent des lettres.
+epoque: inconnue
+sources:
+  - SRC-0001
+  - SRC-0002
+  - SRC-0010
+photos:
+  - LAC-P0023
+relu: non
+etat: actif

@@ -1,0 +1,15 @@
+id: RLN-0023
+type: etiquette-col
+vetements:
+  - tous
+titre: "Une étiquette coupée ne suffit pas"
+texte: "Une personne peut couper une étiquette qui gratte. L'absence d'étiquette enlève des informations, mais ne permet pas de conclure."
+confiance: a-croiser
+exceptions: "aucune connue"
+epoque: inconnue
+sources:
+  - SRC-0035
+photos:
+  - RLN-P0036
+relu: non
+etat: actif

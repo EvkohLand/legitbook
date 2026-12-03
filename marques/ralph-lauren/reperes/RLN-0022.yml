@@ -1,0 +1,16 @@
+id: RLN-0022
+type: etiquette-col
+vetements:
+  - tous
+titre: "Le nom de la coupe peut être écrit"
+texte: "Une étiquette peut nommer la coupe, par exemple Custom Fit. Elle aide à comprendre le modèle, mais ne donne pas une année précise."
+confiance: a-croiser
+exceptions: "Beaucoup de pièces ne portent pas cette mention."
+epoque: inconnue
+sources:
+  - SRC-0038
+  - SRC-0047
+photos:
+  - RLN-P0026
+relu: non
+etat: actif

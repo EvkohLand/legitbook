@@ -1,0 +1,19 @@
+id: LAC-0020
+type: etiquette-col
+vetements:
+  - polo
+titre: Izod Lacoste est une licence
+texte: Izod a vendu Lacoste aux États-Unis sous licence. Les sources ne donnent pas les mêmes dates.
+confiance: accord
+exceptions: La fin est placée en 1985 ou en 1993 selon la source.
+epoque: inconnue
+sources:
+  - SRC-0013
+  - SRC-0017
+  - SRC-0018
+photos:
+  - LAC-P0027
+  - LAC-P0028
+  - LAC-P0029
+relu: non
+etat: actif

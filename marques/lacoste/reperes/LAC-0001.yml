@@ -1,0 +1,18 @@
+id: LAC-0001
+type: crocodile
+vetements:
+  - polo
+titre: Le crocodile regarde à droite
+texte: Face au vêtement, le crocodile classique regarde vers la droite. Sa gueule est ouverte et on distingue les dents.
+confiance: accord
+exceptions: Les motifs fantaisie peuvent être différents.
+epoque: inconnue
+sources:
+  - SRC-0003
+  - SRC-0004
+  - SRC-0019
+photos:
+  - LAC-P0001
+  - LAC-P0002
+relu: non
+etat: actif

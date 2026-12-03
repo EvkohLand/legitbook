@@ -1,0 +1,17 @@
+id: RLN-0008
+type: bouton
+vetements:
+  - polo
+titre: "L'aspect nacre est discuté"
+texte: "Plusieurs guides attendent des boutons à reflet nacré. Un essai de polos récents décrit plutôt du plastique sur le modèle courant. Ne rejetez pas une pièce pour ce seul détail."
+confiance: desaccord
+exceptions: "La matière change avec la ligne et le modèle."
+epoque: inconnue
+sources:
+  - SRC-0029
+  - SRC-0035
+  - SRC-0047
+photos:
+  - RLN-P0015
+relu: non
+etat: actif

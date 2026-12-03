@@ -1,0 +1,19 @@
+id: RLN-0004
+type: logo
+vetements:
+  - tous
+titre: "La taille du joueur change"
+texte: "Le joueur peut être petit ou très grand. Les deux tailles existent. Un grand joueur ne suffit donc pas à douter, ni à donner une année."
+confiance: accord
+exceptions: "aucune connue"
+epoque: inconnue
+sources:
+  - SRC-0029
+  - SRC-0030
+  - SRC-0047
+photos:
+  - RLN-P0006
+  - RLN-P0007
+  - RLN-P0001
+relu: non
+etat: actif

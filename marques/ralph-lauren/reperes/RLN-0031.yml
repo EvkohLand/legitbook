@@ -1,0 +1,19 @@
+id: RLN-0031
+type: ligne
+vetements:
+  - tous
+titre: "Chaps a son propre logo"
+texte: "Chaps a été lancée par Ralph Lauren. Les sources ne donnent pas toutes la même date. Certaines étiquettes plus récentes n'écrivent plus Ralph Lauren."
+confiance: desaccord
+exceptions: "aucune connue"
+epoque: inconnue
+sources:
+  - SRC-0038
+  - SRC-0041
+  - SRC-0044
+  - SRC-0045
+photos:
+  - RLN-P0032
+  - RLN-P0014
+relu: non
+etat: actif

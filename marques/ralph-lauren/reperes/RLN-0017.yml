@@ -1,0 +1,17 @@
+id: RLN-0017
+type: coupe
+vetements:
+  - polo
+titre: "Les fentes de côté sont finies"
+texte: "Quand le polo a deux fentes, elles doivent être symétriques et bien arrêtées en haut. Regardez aussi l'envers."
+confiance: accord
+exceptions: "Certains modèles n'ont pas de fente."
+epoque: inconnue
+sources:
+  - SRC-0035
+  - SRC-0037
+photos:
+  - RLN-P0022
+  - RLN-P0021
+relu: non
+etat: actif

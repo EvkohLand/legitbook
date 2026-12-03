@@ -1,0 +1,19 @@
+id: RLN-0025
+type: etiquette-interieure
+vetements:
+  - tous
+titre: "Le pays seul ne décide pas"
+texte: "Des pièces sont fabriquées dans de nombreux pays. Le pays écrit ne permet donc pas de juger seul la pièce."
+confiance: accord
+exceptions: "aucune connue"
+epoque: inconnue
+sources:
+  - SRC-0029
+  - SRC-0030
+  - SRC-0038
+  - SRC-0041
+photos:
+  - RLN-P0033
+  - RLN-P0038
+relu: non
+etat: actif

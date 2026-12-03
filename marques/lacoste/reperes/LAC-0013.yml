@@ -1,0 +1,14 @@
+id: LAC-0013
+type: maille
+vetements:
+  - t-shirt
+titre: Le coton Pima peut être fin
+texte: Dans une comparaison vidéo, le t-shirt original est plus fin et plus doux que l'autre.
+confiance: a-croiser
+exceptions: Une seule comparaison ne fait pas une règle.
+epoque: inconnue
+sources:
+  - SRC-0026
+photos: []
+relu: non
+etat: actif

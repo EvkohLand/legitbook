@@ -1,0 +1,19 @@
+id: RLN-0003
+type: logo
+vetements:
+  - polo
+  - chemise
+titre: "Le joueur est posé droit"
+texte: "À plat, le joueur ne doit pas sembler tourné par erreur. Lissez le tissu avant de regarder."
+confiance: accord
+exceptions: "Un vêtement vrillé au lavage ou mal suspendu peut tromper."
+epoque: inconnue
+sources:
+  - SRC-0029
+  - SRC-0032
+  - SRC-0033
+photos:
+  - RLN-P0005
+  - RLN-P0003
+relu: non
+etat: actif

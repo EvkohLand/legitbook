@@ -1,0 +1,14 @@
+id: LAC-0024
+type: etiquette-interieure
+vetements:
+  - tous
+titre: Le symbole de séchage aide à dater
+texte: Une discussion de collectionneurs relie son absence à une date avant 1985.
+confiance: a-croiser
+exceptions: Cet indice donne une piste, pas une année sûre.
+epoque: inconnue
+sources:
+  - SRC-0014
+photos: []
+relu: non
+etat: actif

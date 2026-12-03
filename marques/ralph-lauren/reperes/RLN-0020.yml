@@ -1,0 +1,20 @@
+id: RLN-0020
+type: etiquette-col
+vetements:
+  - tous
+titre: "Argent puis doré : une tendance"
+texte: "Beaucoup d'étiquettes marine ont des lettres argentées, puis dorées sur les pièces plus récentes. Les sources placent un changement vers 2014 ou 2015."
+confiance: a-croiser
+exceptions: "Des lettres dorées existent aussi sur des pièces plus anciennes."
+epoque: inconnue
+sources:
+  - SRC-0030
+  - SRC-0035
+  - SRC-0038
+  - SRC-0039
+  - SRC-0046
+photos:
+  - RLN-P0024
+  - RLN-P0025
+relu: non
+etat: actif

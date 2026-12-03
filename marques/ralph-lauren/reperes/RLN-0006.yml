@@ -1,0 +1,17 @@
+id: RLN-0006
+type: logo
+vetements:
+  - tous
+titre: "Un beau logo ne prouve rien"
+texte: "Une broderie soignée peut aussi se copier. Le joueur seul ne permet pas de conclure. Continuez avec le tissu, les coutures et les étiquettes."
+confiance: accord
+exceptions: "aucune connue"
+epoque: inconnue
+sources:
+  - SRC-0030
+  - SRC-0035
+  - SRC-0040
+photos:
+  - RLN-P0007
+relu: non
+etat: actif

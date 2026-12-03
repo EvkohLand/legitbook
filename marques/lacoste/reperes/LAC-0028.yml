@@ -1,0 +1,15 @@
+id: LAC-0028
+type: accessoire
+vetements:
+  - casquette
+titre: Regardez la sangle et la matière
+texte: Dans une vidéo, la copie a une matière moins bonne et une sangle différente.
+confiance: a-croiser
+exceptions: Une seule copie est comparée.
+epoque: inconnue
+sources:
+  - SRC-0027
+photos:
+  - LAC-P0043
+relu: non
+etat: actif

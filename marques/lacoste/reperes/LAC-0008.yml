@@ -1,0 +1,18 @@
+id: LAC-0008
+type: bouton
+vetements:
+  - polo
+titre: Deux trous sur le polo classique
+texte: Le bouton habituel a deux trous et un fil vertical.
+confiance: accord
+exceptions: Izod Lacoste et d'autres lignes utilisent quatre trous.
+epoque: inconnue
+sources:
+  - SRC-0003
+  - SRC-0004
+  - SRC-0010
+  - SRC-0008
+photos:
+  - LAC-P0013
+relu: non
+etat: actif

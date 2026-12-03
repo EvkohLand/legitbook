@@ -1,0 +1,15 @@
+id: LAC-0031
+type: achat
+vetements:
+  - tous
+titre: Un prix très bas pose une question
+texte: Pour du neuf, un prix très bas doit faire réfléchir.
+confiance: accord
+exceptions: Une pièce d'occasion vraie peut être peu chère.
+epoque: inconnue
+sources:
+  - SRC-0001
+  - SRC-0002
+photos: []
+relu: non
+etat: actif

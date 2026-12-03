@@ -1,0 +1,20 @@
+id: LAC-0019
+type: etiquette-col
+vetements:
+  - polo
+  - chemise
+  - pull
+titre: Chemise Lacoste sur une étiquette
+texte: Cette mention se rencontre surtout dans les années 1970 et 1980, mais aussi à d'autres périodes.
+confiance: accord
+exceptions: Elle ne donne pas une année exacte.
+epoque: inconnue
+sources:
+  - SRC-0015
+  - SRC-0020
+photos:
+  - LAC-P0024
+  - LAC-P0025
+  - LAC-P0026
+relu: non
+etat: actif

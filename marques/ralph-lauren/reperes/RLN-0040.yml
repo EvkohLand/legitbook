@@ -1,0 +1,15 @@
+id: RLN-0040
+type: achat
+vetements:
+  - tous
+titre: "La marque ne contrôle pas pour vous"
+texte: "Ralph Lauren conseille d'acheter dans ses magasins ou chez ses revendeurs agréés. Son site indique ne pas authentifier les pièces vendues par d'autres."
+confiance: a-croiser
+exceptions: "Une pièce de seconde main ne passe pas par ce circuit."
+epoque: inconnue
+sources:
+  - SRC-0031
+photos:
+  - RLN-P0025
+relu: non
+etat: actif

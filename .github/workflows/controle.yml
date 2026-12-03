@@ -1,0 +1,102 @@
+name: controle
+# GitHub machines only. No secret. The judge is the code of main, not of the request.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: controle-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  controles:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      # A branch inside this repository needs write access; outsiders use a fork.
+      INTERNE: ${{ github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository }}
+      CORPS: ${{ github.event.pull_request.body }}
+      PUBLIC: ${{ !github.event.repository.private }}
+      DEMANDE: ${{ github.event_name == 'pull_request' }}
+    steps:
+      # Outsiders are judged by main. Owners may change the rules, so their own
+      # request is judged by its own checker (their approval guards these files).
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with: { ref: "${{ (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) && github.sha || github.event.pull_request.base.sha }}", path: juge, persist-credentials: false }
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with: { ref: "${{ github.event.pull_request.base.sha || github.sha }}", path: base, persist-credentials: false }
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with: { ref: "${{ github.sha }}", path: candidat, persist-credentials: false }
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with: { node-version: "22.20.0", package-manager-cache: false }
+      - name: installer le juge
+        run: npm ci --ignore-scripts --prefix juge
+      - name: preparer
+        run: |
+          printf '%s' "$CORPS" > corps.md
+          args="--depot candidat --base base"
+          if [ "$INTERNE" = true ]; then args="$args --interne"; fi
+          if [ "$PUBLIC" = true ]; then args="$args --public"; fi
+          if [ "$DEMANDE" = true ]; then args="$args --corps corps.md"; fi
+          echo "ARGS=$args" >> "$GITHUB_ENV"
+      - name: rangement
+        if: ${{ !cancelled() }}
+        run: node juge/outils/controle.mjs rangement $ARGS
+      - name: fiches
+        if: ${{ !cancelled() }}
+        run: node juge/outils/controle.mjs fiches $ARGS
+      - name: liens-internes
+        if: ${{ !cancelled() }}
+        run: node juge/outils/controle.mjs liens-internes $ARGS
+      - name: texte
+        if: ${{ !cancelled() }}
+        run: node juge/outils/controle.mjs texte $ARGS
+      - name: photos
+        if: ${{ !cancelled() }}
+        run: node juge/outils/controle.mjs photos $ARGS
+      - name: vie-privee
+        if: ${{ !cancelled() }}
+        run: node juge/outils/controle.mjs vie-privee $ARGS
+      - name: copie
+        if: ${{ !cancelled() }}
+        run: node juge/outils/controle.mjs copie $ARGS
+      - name: taille-demande
+        if: ${{ !cancelled() }}
+        run: node juge/outils/controle.mjs taille-demande $ARGS
+      - name: sans-surprise
+        if: ${{ !cancelled() }}
+        run: node juge/outils/controle.mjs sans-surprise $ARGS
+      - name: demande
+        if: ${{ !cancelled() }}
+        run: node juge/outils/controle.mjs demande $ARGS
+      - name: relecture
+        if: ${{ !cancelled() }}
+        run: node juge/outils/controle.mjs relecture $ARGS
+      - name: apercu
+        if: ${{ !cancelled() }}
+        run: node juge/outils/controle.mjs apercu $ARGS --sortie apercu
+      - name: donner l'apercu
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: apercu, path: apercu, retention-days: 7, if-no-files-found: error }
+  tests-du-controleur:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with: { node-version: "22.20.0", package-manager-cache: false }
+      - run: npm ci --ignore-scripts
+      - run: npm test
+  tout-est-vert:
+    if: ${{ always() }}
+    needs: [controles, tests-du-controleur]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - env:
+          A: ${{ needs.controles.result }}
+          B: ${{ needs.tests-du-controleur.result }}
+        run: test "$A" = success && test "$B" = success

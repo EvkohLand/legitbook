@@ -1,0 +1,17 @@
+id: RLN-0002
+type: logo
+vetements:
+  - polo
+  - chemise
+  - pull
+titre: "Le dos de la broderie est propre"
+texte: "Regardez l'envers du logo. La couture doit paraître serrée. Beaucoup de longs fils volants demandent un autre contrôle."
+confiance: a-croiser
+exceptions: "Quelques fils ou un renfort au dos sont possibles."
+epoque: inconnue
+sources:
+  - SRC-0034
+photos:
+  - RLN-P0004
+relu: non
+etat: actif

@@ -1,0 +1,15 @@
+id: LAC-0018
+type: etiquette-col
+vetements:
+  - polo
+titre: Patron chez Izod
+texte: Chez Izod, Patron correspond au L américain selon un article japonais.
+confiance: accord
+exceptions: La pièce peut avoir rétréci.
+epoque: inconnue
+sources:
+  - SRC-0017
+  - SRC-0011
+photos: []
+relu: non
+etat: actif

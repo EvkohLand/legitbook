@@ -1,0 +1,20 @@
+id: LAC-0027
+type: fermeture
+vetements:
+  - veste
+  - manteau
+  - pantalon
+titre: Les tirettes varient
+texte: Un guide attend une tirette gravée. Nos pièces montrent des tirettes gravées, en tissu ou simples.
+confiance: desaccord
+exceptions: Le modèle et l'époque comptent.
+epoque: inconnue
+sources:
+  - SRC-0005
+photos:
+  - LAC-P0039
+  - LAC-P0040
+  - LAC-P0041
+  - LAC-P0042
+relu: non
+etat: actif

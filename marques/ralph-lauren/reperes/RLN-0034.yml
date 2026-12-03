@@ -1,0 +1,18 @@
+id: RLN-0034
+type: ligne
+vetements:
+  - tous
+titre: "Denim & Supply couvre 2011 à 2016"
+texte: "Cette ligne apparaît en 2011 et s'arrête en 2016 selon plusieurs sources. L'étiquette porte le nom Denim & Supply."
+confiance: accord
+exceptions: "Des stocks ont pu être vendus ensuite."
+epoque: { de: 2011, a: 2016 }
+sources:
+  - SRC-0038
+  - SRC-0040
+  - SRC-0041
+  - SRC-0042
+photos:
+  - RLN-P0030
+relu: non
+etat: actif

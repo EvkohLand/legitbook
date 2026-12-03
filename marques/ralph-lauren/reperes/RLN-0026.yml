@@ -1,0 +1,17 @@
+id: RLN-0026
+type: etiquette-interieure
+vetements:
+  - tous
+titre: "Le numéro RN nomme une entreprise"
+texte: "Le numéro RN aide à retrouver une entreprise déclarée aux États-Unis. Il ne donne pas une année et peut être recopié."
+confiance: accord
+exceptions: "Il n'est pas présent sur toutes les pièces."
+epoque: inconnue
+sources:
+  - SRC-0039
+  - SRC-0040
+  - SRC-0043
+photos:
+  - RLN-P0036
+relu: non
+etat: actif

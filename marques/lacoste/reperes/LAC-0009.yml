@@ -1,0 +1,17 @@
+id: LAC-0009
+type: bouton
+vetements:
+  - polo
+titre: Une matière nacrée
+texte: Beaucoup de guides décrivent de la nacre sur le polo classique. Elle est froide au toucher et ses veines varient.
+confiance: a-croiser
+exceptions: Le plastique existe sur d'autres modèles. Un bouton a pu être remplacé.
+epoque: inconnue
+sources:
+  - SRC-0003
+  - SRC-0004
+  - SRC-0006
+photos:
+  - LAC-P0014
+relu: non
+etat: actif

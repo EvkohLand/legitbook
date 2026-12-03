@@ -1,0 +1,16 @@
+id: RLN-0027
+type: etiquette-interieure
+vetements:
+  - tous
+titre: "Le code QR est un indice parmi d'autres"
+texte: "Des pièces récentes ont un code QR. Vérifiez où il mène avec prudence. Un code peut être copié, et son absence ne suffit pas à douter."
+confiance: accord
+exceptions: "Les pièces anciennes et certaines pièces récentes n'en ont pas."
+epoque: inconnue
+sources:
+  - SRC-0035
+  - SRC-0040
+photos:
+  - RLN-P0035
+relu: non
+etat: actif

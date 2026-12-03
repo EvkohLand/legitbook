@@ -1,0 +1,17 @@
+id: LAC-0012
+type: maille
+vetements:
+  - polo
+titre: Le petit piqué
+texte: Le polo classique présente de petits creux réguliers. La surface rappelle un nid d'abeille.
+confiance: accord
+exceptions: Les pulls, t-shirts et lignes Sport utilisent d'autres matières.
+epoque: inconnue
+sources:
+  - SRC-0003
+  - SRC-0006
+  - SRC-0010
+photos:
+  - LAC-P0019
+relu: non
+etat: actif

@@ -1,0 +1,19 @@
+id: RLN-0032
+type: ligne
+vetements:
+  - tous
+titre: "Polo Sport existe en plusieurs séries"
+texte: "Les sources placent le lancement entre 1992 et 1994. La ligne a aussi été rééditée. Le nom seul ne donne donc pas l'année."
+confiance: desaccord
+exceptions: "aucune connue"
+epoque: inconnue
+sources:
+  - SRC-0030
+  - SRC-0036
+  - SRC-0038
+  - SRC-0040
+photos:
+  - RLN-P0033
+  - RLN-P0012
+relu: non
+etat: actif

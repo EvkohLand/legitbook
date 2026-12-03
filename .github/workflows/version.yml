@@ -1,0 +1,26 @@
+name: version
+# Numbers each merged version. Runs only on main, after green checks.
+on:
+  workflow_run:
+    workflows: [controle]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: write
+concurrency: { group: version }
+jobs:
+  version:
+    if: ${{ github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SHA: ${{ github.event.workflow_run.head_sha }}
+      REPO: ${{ github.repository }}
+    steps:
+      - run: |
+          set -euo pipefail
+          tags=$(gh api --paginate "repos/$REPO/tags" --jq '.[] | .name + " " + .commit.sha')
+          if printf '%s\n' "$tags" | grep -q " $SHA$"; then exit 0; fi
+          n=$(printf '%s\n' "$tags" | sed -nE 's/^v([0-9]+) .*/\1/p' | sort -n | tail -1)
+          gh api "repos/$REPO/git/refs" -f ref="refs/tags/v$((${n:-0} + 1))" -f sha="$SHA"

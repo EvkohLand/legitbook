@@ -1,0 +1,16 @@
+id: RLN-0036
+type: ligne
+vetements:
+  - jean
+titre: "Regardez aussi la poche du jean"
+texte: "Un jean peut avoir une grande étiquette dehors et un dessin imprimé dans la poche. Le nom et le modèle doivent être cohérents entre eux."
+confiance: a-croiser
+exceptions: "Ces détails changent beaucoup selon le modèle."
+epoque: inconnue
+sources:
+  - SRC-0040
+photos:
+  - RLN-P0044
+  - RLN-P0043
+relu: non
+etat: actif

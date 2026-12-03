@@ -1,0 +1,17 @@
+{
+  "name": "legitbook",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "controle": "node outils/controle.mjs",
+    "test": "node --test outils/controle.test.mjs"
+  },
+  "dependencies": {
+    "sharp": "0.35.6",
+    "yaml": "2.9.1"
+  }
+}

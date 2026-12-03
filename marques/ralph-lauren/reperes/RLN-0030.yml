@@ -1,0 +1,19 @@
+id: RLN-0030
+type: ligne
+vetements:
+  - tous
+titre: "Lauren a ses propres étiquettes"
+texte: "La ligne Lauren vise surtout la femme. Nos exemples montrent une étiquette verte et une noire. Les initiales peuvent remplacer le joueur."
+confiance: accord
+exceptions: "Les dates et les étiquettes varient selon les sources."
+epoque: inconnue
+sources:
+  - SRC-0036
+  - SRC-0042
+photos:
+  - RLN-P0028
+  - RLN-P0027
+  - RLN-P0010
+  - RLN-P0011
+relu: non
+etat: actif

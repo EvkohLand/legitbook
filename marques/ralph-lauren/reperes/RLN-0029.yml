@@ -1,0 +1,20 @@
+id: RLN-0029
+type: ligne
+vetements:
+  - tous
+titre: "Commencez par lire la ligne"
+texte: "Polo, Lauren, Chaps et RRL sont des lignes différentes. Leurs étiquettes et finitions ne se comparent pas entre elles."
+confiance: accord
+exceptions: "aucune connue"
+epoque: inconnue
+sources:
+  - SRC-0032
+  - SRC-0036
+  - SRC-0040
+photos:
+  - RLN-P0025
+  - RLN-P0027
+  - RLN-P0029
+  - RLN-P0032
+relu: non
+etat: actif

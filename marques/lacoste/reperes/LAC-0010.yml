@@ -1,0 +1,15 @@
+id: LAC-0010
+type: bouton
+vetements:
+  - polo
+titre: Quatre trous chez Izod
+texte: Un article japonais explique le choix du bouton en résine à quatre trous chez Izod. Notre polo américain en porte aussi.
+confiance: a-croiser
+exceptions: Cela ne décrit pas tous les polos.
+epoque: inconnue
+sources:
+  - SRC-0017
+photos:
+  - LAC-P0015
+relu: non
+etat: actif

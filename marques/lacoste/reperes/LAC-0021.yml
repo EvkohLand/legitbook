@@ -1,0 +1,18 @@
+id: LAC-0021
+type: etiquette-col
+vetements:
+  - tous
+titre: Plusieurs lignes, plusieurs étiquettes
+texte: Saks, Sport et Vintage Washed ont des étiquettes différentes. Vintage Washed ne donne pas l'âge de la pièce.
+confiance: a-croiser
+exceptions: Nos photos montrent seulement quelques exemples.
+epoque: inconnue
+sources:
+  - SRC-0015
+photos:
+  - LAC-P0030
+  - LAC-P0031
+  - LAC-P0032
+  - LAC-P0033
+relu: non
+etat: actif

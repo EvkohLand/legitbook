@@ -1,0 +1,17 @@
+id: LAC-0003
+type: crocodile
+vetements:
+  - polo
+titre: Un écusson cousu sur le polo homme
+texte: Le crocodile classique est souvent un écusson brodé à part, puis cousu sur le polo. Le contour se devine à l'envers.
+confiance: a-croiser
+exceptions: Les chemises, les modèles femme et certaines lignes sont différents.
+epoque: inconnue
+sources:
+  - SRC-0021
+  - SRC-0022
+  - SRC-0020
+photos:
+  - LAC-P0005
+relu: non
+etat: actif

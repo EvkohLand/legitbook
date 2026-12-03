@@ -1,0 +1,15 @@
+id: LAC-0030
+type: accessoire
+vetements:
+  - sac
+titre: Regardez l'intérieur et les attaches
+texte: Des fermetures et attaches soignées sont décrites sur les sacs. Une vidéo oppose aussi une poignée souple à une poignée raide.
+confiance: a-croiser
+exceptions: Le modèle doit être le même.
+epoque: inconnue
+sources:
+  - SRC-0024
+  - SRC-0007
+photos: []
+relu: non
+etat: actif

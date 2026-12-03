@@ -1,0 +1,15 @@
+id: RLN-0015
+type: maille
+vetements:
+  - polo
+titre: "Un col qui roule n'est pas une preuve"
+texte: "Un col peut rouler après usage. Un essai de polos récents décrit ce défaut sur des pièces achetées neuves."
+confiance: a-croiser
+exceptions: "aucune connue"
+epoque: inconnue
+sources:
+  - SRC-0047
+photos:
+  - RLN-P0019
+relu: non
+etat: actif

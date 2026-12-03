@@ -1,0 +1,19 @@
+id: RLN-0012
+type: couture
+vetements:
+  - tous
+titre: "Les coutures sont régulières"
+texte: "Suivez les coutures à l'intérieur comme à l'extérieur. Les points sautés et les lignes tordues sont des indices à ajouter aux autres."
+confiance: accord
+exceptions: "Les bords bruts, les effets usés et les retouches peuvent être voulus."
+epoque: inconnue
+sources:
+  - SRC-0029
+  - SRC-0030
+  - SRC-0032
+  - SRC-0037
+photos:
+  - RLN-P0022
+  - RLN-P0020
+relu: non
+etat: actif

@@ -1,0 +1,18 @@
+id: LAC-0025
+type: etiquette-interieure
+vetements:
+  - tous
+titre: Le pays ne tranche pas
+texte: Les guides se contredisent sur la France, le Pérou et d'autres pays. Le pays doit aller avec la ligne et l'époque.
+confiance: desaccord
+exceptions: Plusieurs pays apparaissent sur nos pièces.
+epoque: inconnue
+sources:
+  - SRC-0003
+  - SRC-0009
+  - SRC-0012
+  - SRC-0015
+photos:
+  - LAC-P0037
+relu: non
+etat: actif

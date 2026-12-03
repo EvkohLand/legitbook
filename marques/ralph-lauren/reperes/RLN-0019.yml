@@ -1,0 +1,19 @@
+id: RLN-0019
+type: etiquette-col
+vetements:
+  - tous
+titre: "Les lettres et le nom sont cohérents"
+texte: "Lisez chaque mot lentement. Une faute ou des lettres irrégulières demandent un contrôle. Comparez toujours avec la même ligne et la même période."
+confiance: accord
+exceptions: "De petites différences existent selon le fabricant."
+epoque: inconnue
+sources:
+  - SRC-0029
+  - SRC-0030
+  - SRC-0032
+  - SRC-0039
+photos:
+  - RLN-P0024
+  - RLN-P0025
+relu: non
+etat: actif

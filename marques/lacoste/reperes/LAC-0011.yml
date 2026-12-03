@@ -1,0 +1,21 @@
+id: LAC-0011
+type: bouton
+vetements:
+  - polo
+  - chemise
+  - manteau
+titre: Un bouton gravé ne suffit pas
+texte: Deux guides acceptent une gravure, un autre dit qu'elle est rare. Nos pièces en montrent plusieurs.
+confiance: desaccord
+exceptions: La ligne et l'époque comptent.
+epoque: inconnue
+sources:
+  - SRC-0002
+  - SRC-0005
+  - SRC-0010
+photos:
+  - LAC-P0016
+  - LAC-P0017
+  - LAC-P0018
+relu: non
+etat: actif

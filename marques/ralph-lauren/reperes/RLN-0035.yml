@@ -1,0 +1,21 @@
+id: RLN-0035
+type: ligne
+vetements:
+  - jean
+  - chemise
+  - polo
+titre: "Polo Jeans peut porter un drapeau"
+texte: "Polo Jeans Company a ses propres étiquettes. Un petit drapeau avec RL peut remplacer le joueur. Les sources placent le début vers 1996 et la fin vers 2006 ou 2007."
+confiance: a-croiser
+exceptions: "Le nom a pu reparaître sur des pièces récentes."
+epoque: inconnue
+sources:
+  - SRC-0036
+  - SRC-0038
+  - SRC-0040
+  - SRC-0044
+photos:
+  - RLN-P0031
+  - RLN-P0009
+relu: non
+etat: actif

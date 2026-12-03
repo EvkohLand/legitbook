@@ -1,0 +1,17 @@
+id: LAC-0002
+type: crocodile
+vetements:
+  - polo
+titre: Un dessin net
+texte: Les guides décrivent un vert profond sur le modèle classique. La mâchoire du haut est plus petite et relevée. Un dessin flou mérite une comparaison.
+confiance: accord
+exceptions: D'autres couleurs et matières existent.
+epoque: inconnue
+sources:
+  - SRC-0010
+  - SRC-0003
+photos:
+  - LAC-P0003
+  - LAC-P0004
+relu: non
+etat: actif

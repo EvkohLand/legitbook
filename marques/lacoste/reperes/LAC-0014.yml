@@ -1,0 +1,16 @@
+id: LAC-0014
+type: couture
+vetements:
+  - polo
+titre: Des coutures régulières
+texte: Cherchez des coutures droites et régulières, sans longs fils oubliés.
+confiance: accord
+exceptions: L'usure peut ouvrir une couture ou détendre un col.
+epoque: inconnue
+sources:
+  - SRC-0002
+  - SRC-0003
+  - SRC-0006
+photos: []
+relu: non
+etat: actif

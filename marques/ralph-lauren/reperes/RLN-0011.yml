@@ -1,0 +1,19 @@
+id: RLN-0011
+type: couture
+vetements:
+  - polo
+  - chemise
+titre: "Les boutonnières sont soignées"
+texte: "Le tour de la boutonnière est dense et régulier. Comparez-les toutes : une seule abîmée peut venir de l'usage."
+confiance: accord
+exceptions: "Un vêtement beaucoup porté peut perdre des fils."
+epoque: inconnue
+sources:
+  - SRC-0029
+  - SRC-0032
+  - SRC-0033
+  - SRC-0037
+photos:
+  - RLN-P0015
+relu: non
+etat: actif

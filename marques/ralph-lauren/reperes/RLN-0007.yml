@@ -1,0 +1,21 @@
+id: RLN-0007
+type: bouton
+vetements:
+  - polo
+  - chemise
+titre: "Des boutons sans nom existent"
+texte: "Les guides se contredisent sur les boutons gravés. Certains les attendent, d'autres les disent rares. Un bouton avec ou sans nom ne suffit donc pas."
+confiance: desaccord
+exceptions: "Le bouton peut aussi avoir été remplacé."
+epoque: inconnue
+sources:
+  - SRC-0030
+  - SRC-0032
+  - SRC-0035
+  - SRC-0037
+photos:
+  - RLN-P0015
+  - RLN-P0016
+  - RLN-P0017
+relu: non
+etat: actif

@@ -1,0 +1,67 @@
+id: LAC
+nom: Lacoste
+resume: Des repères simples pour regarder une pièce Lacoste. Un seul détail ne
+  suffit jamais. Guide indépendant, sans lien avec Lacoste.
+parties:
+  - cle: crocodile
+    titre: Le crocodile
+    reperes:
+      - LAC-0001
+      - LAC-0002
+      - LAC-0003
+      - LAC-0004
+      - LAC-0005
+      - LAC-0006
+      - LAC-0007
+  - cle: bouton
+    titre: Les boutons
+    reperes:
+      - LAC-0008
+      - LAC-0009
+      - LAC-0010
+      - LAC-0011
+  - cle: maille
+    titre: La maille
+    reperes:
+      - LAC-0012
+      - LAC-0013
+  - cle: couture
+    titre: Les coutures
+    reperes:
+      - LAC-0014
+  - cle: coupe
+    titre: La coupe
+    reperes:
+      - LAC-0015
+      - LAC-0016
+  - cle: etiquette-col
+    titre: L'étiquette du col
+    reperes:
+      - LAC-0017
+      - LAC-0018
+      - LAC-0019
+      - LAC-0020
+      - LAC-0021
+  - cle: etiquette-interieure
+    titre: L'étiquette intérieure
+    reperes:
+      - LAC-0022
+      - LAC-0023
+      - LAC-0024
+      - LAC-0025
+      - LAC-0026
+  - cle: fermeture
+    titre: Les fermetures
+    reperes:
+      - LAC-0027
+  - cle: accessoire
+    titre: Les accessoires
+    reperes:
+      - LAC-0028
+      - LAC-0029
+      - LAC-0030
+  - cle: achat
+    titre: L'achat
+    reperes:
+      - LAC-0031
+      - LAC-0032

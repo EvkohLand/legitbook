@@ -1,0 +1,17 @@
+id: LAC-0022
+type: etiquette-interieure
+vetements:
+  - tous
+titre: Devanlay est un nom connu
+texte: Les guides associent Devanlay à la fabrication Lacoste.
+confiance: accord
+exceptions: Ce nom peut manquer et une étiquette se copie.
+epoque: inconnue
+sources:
+  - SRC-0003
+  - SRC-0004
+  - SRC-0020
+photos:
+  - LAC-P0034
+relu: non
+etat: actif

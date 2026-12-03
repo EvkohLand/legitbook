@@ -1,0 +1,21 @@
+id: RLN-0028
+type: fermeture
+vetements:
+  - pull
+  - veste
+titre: "La fermeture glisse bien"
+texte: "Testez la fermeture, puis regardez ses dents et sa languette. Une fermeture fragile ou mal posée demande un autre contrôle."
+confiance: a-croiser
+exceptions: "Une fermeture ancienne peut être usée ou remplacée."
+epoque: inconnue
+sources:
+  - SRC-0032
+  - SRC-0037
+  - SRC-0043
+photos:
+  - RLN-P0039
+  - RLN-P0040
+  - RLN-P0041
+  - RLN-P0042
+relu: non
+etat: actif

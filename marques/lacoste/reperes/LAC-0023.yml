@@ -1,0 +1,16 @@
+id: LAC-0023
+type: etiquette-interieure
+vetements:
+  - tous
+titre: BASI et Lacoste Operations
+texte: BASI se rencontre sur des pièces espagnoles. Lacoste Operations figure sur des pièces plus récentes.
+confiance: a-croiser
+exceptions: Une étiquette peut avoir été recopiée.
+epoque: inconnue
+sources:
+  - SRC-0020
+photos:
+  - LAC-P0035
+  - LAC-P0036
+relu: non
+etat: actif

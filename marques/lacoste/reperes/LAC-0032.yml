@@ -1,0 +1,15 @@
+id: LAC-0032
+type: achat
+vetements:
+  - tous
+titre: Un QR code ne suffit pas
+texte: Certaines pièces récentes ont un QR code, mais un guide dit que les copies en ont aussi.
+confiance: accord
+exceptions: Les pièces anciennes n'en ont pas toujours.
+epoque: inconnue
+sources:
+  - SRC-0003
+  - SRC-0005
+photos: []
+relu: non
+etat: actif

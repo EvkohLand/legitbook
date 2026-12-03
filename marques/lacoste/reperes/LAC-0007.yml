@@ -1,0 +1,16 @@
+id: LAC-0007
+type: crocodile
+vetements:
+  - polo
+titre: Ne comptez pas les points
+texte: Un guide annonce 1 200 points, deux autres 1 400. Ce nombre ne permet pas de contrôler une pièce.
+confiance: desaccord
+exceptions: Aucune connue.
+epoque: inconnue
+sources:
+  - SRC-0009
+  - SRC-0010
+  - SRC-0003
+photos: []
+relu: non
+etat: actif

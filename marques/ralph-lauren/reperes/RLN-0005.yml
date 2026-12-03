@@ -1,0 +1,22 @@
+id: RLN-0005
+type: logo
+vetements:
+  - tous
+titre: "Un logo différent, ou absent, ne décide pas"
+texte: "Certaines pièces portent un blason, des initiales, un drapeau ou seulement du texte. D'autres n'ont aucun logo visible. Regardez quelle ligne est écrite sur l'étiquette."
+confiance: accord
+exceptions: "aucune connue"
+epoque: inconnue
+sources:
+  - SRC-0030
+  - SRC-0035
+  - SRC-0040
+photos:
+  - RLN-P0008
+  - RLN-P0009
+  - RLN-P0010
+  - RLN-P0011
+  - RLN-P0013
+  - RLN-P0014
+relu: non
+etat: actif

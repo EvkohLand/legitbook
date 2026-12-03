@@ -1,0 +1,18 @@
+id: RLN-0033
+type: ligne
+vetements:
+  - tous
+titre: "RRL date de 1993"
+texte: "RRL, aussi appelée Double RL, commence en 1993 selon plusieurs sources. Son style évoque le travail et l'Ouest américain."
+confiance: accord
+exceptions: "Les étiquettes et le pays changent."
+epoque: inconnue
+sources:
+  - SRC-0038
+  - SRC-0040
+  - SRC-0041
+  - SRC-0042
+photos:
+  - RLN-P0029
+relu: non
+etat: actif

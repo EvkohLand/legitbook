@@ -1,0 +1,18 @@
+id: RLN-0038
+type: achat
+vetements:
+  - tous
+titre: "Un prix très bas demande un contrôle"
+texte: "Un prix irréaliste peut alerter. Mais les magasins d'usine et la seconde main vendent aussi moins cher."
+confiance: accord
+exceptions: "aucune connue"
+epoque: inconnue
+sources:
+  - SRC-0030
+  - SRC-0032
+  - SRC-0047
+  - SRC-0048
+photos:
+  - RLN-P0002
+relu: non
+etat: actif

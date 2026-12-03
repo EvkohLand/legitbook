@@ -1,0 +1,17 @@
+id: LAC-0006
+type: crocodile
+vetements:
+  - polo
+titre: La hauteur n'est pas une preuve
+texte: Les guides ne donnent pas tous la même hauteur. Certains citent le deuxième bouton, d'autres une zone plus basse.
+confiance: desaccord
+exceptions: Le modèle et la taille changent la position.
+epoque: inconnue
+sources:
+  - SRC-0003
+  - SRC-0004
+  - SRC-0010
+photos:
+  - LAC-P0012
+relu: non
+etat: actif

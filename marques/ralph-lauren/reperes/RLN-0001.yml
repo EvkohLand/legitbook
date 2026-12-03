@@ -1,0 +1,22 @@
+id: RLN-0001
+type: logo
+vetements:
+  - polo
+  - chemise
+  - pull
+titre: "Le petit joueur est brodé avec netteté"
+texte: "Sur un logo brodé, on sépare bien le cavalier, le cheval et le maillet. Les bords sont nets. Une masse de fils sans forme mérite un contrôle plus poussé."
+confiance: accord
+exceptions: "Un très petit logo, une grosse maille ou une pièce usée rendent le dessin moins lisible."
+epoque: inconnue
+sources:
+  - SRC-0029
+  - SRC-0030
+  - SRC-0032
+  - SRC-0035
+photos:
+  - RLN-P0001
+  - RLN-P0002
+  - RLN-P0003
+relu: non
+etat: actif
