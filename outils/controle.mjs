@@ -289,16 +289,19 @@ export const REGLES = {
   preuves({ d, base }) {
     const c = base ? new Set(changes(d, base)) : null, e = [];
     for (const [f, x] of vus(d)) {
-      if (sorte(f) !== "repere" || x.etat !== "actif") continue;
-      const n = (v) => (Array.isArray(v) ? v.length : 0), avant = base?.fiches.get(f);
+      if (sorte(f) !== "repere") continue;
+      const n = (v) => (Array.isArray(v) ? v.length : 0), avant = base?.fiches.get(f), change = c?.has(f);
+      // Checked on withdrawn notes too: proof must not vanish by withdrawing, then restoring.
+      if (change && n(avant?.photos) && !n(x.photos)) e.push(`${f} : il faut garder au moins une photo`);
+      if (change && n(avant?.sources) && !n(x.sources)) e.push(`${f} : on ne retire pas toutes les sources`);
+      if (x.etat !== "actif") continue;
       if (!n(x.sources)) {
         if (String(x.argument ?? "").length < L.argumentMin) e.push(`${f} : sans source, remplir « argument » (${L.argumentMin} caractères au moins)`);
         if (n(x.photos) < 2) e.push(`${f} : sans source, il faut au moins deux photos`);
         if (x.confiance !== "a-croiser") e.push(`${f} : sans source, la confiance est « a-croiser »`);
       }
-      // Notes older than this rule may still wait for their photo.
-      if (c?.has(f) && !n(x.photos) && (!avant || n(avant.photos))) e.push(`${f} : il faut au moins une photo`);
-      if (c?.has(f) && avant && n(x.sources) < n(avant.sources) && !n(x.sources)) e.push(`${f} : on ne retire pas toutes les sources`);
+      // Active notes older than this rule may still wait for their photo; new or restored ones may not.
+      if (change && !n(x.photos) && avant?.etat !== "actif") e.push(`${f} : il faut au moins une photo`);
     }
     return e;
   },
