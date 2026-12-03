@@ -88,6 +88,11 @@ test("photos refuse : mauvais format, doublon, taille, ajout caché", async () =
   assert.match((await lance("photos", { [p]: Buffer.concat([b, Buffer.from("cache")]) })).join(), /ajoutées/);
   assert.match((await lance("photos", { [p]: Buffer.from("faux") })).join(), /illisible/);
 });
+test("photos refuse : second bloc caché", async () => {
+  const b = await image().toBuffer(), bis = Buffer.concat([b, b.subarray(12)]);
+  bis.writeUInt32LE(bis.length - 8, 4);
+  assert.match((await lance("photos", { "marques/test/photos/TST-P0001.webp": bis })).join(), /ajoutées/);
+});
 refuse("e-mail", "vie-privee", { [rp]: repere({ texte: "Écrire à moi@exemple.fr" }) }, /e-mail/);
 refuse("téléphone", "vie-privee", { [rp]: repere({ texte: "Appelez le 06 12 34 56 78" }) }, /téléphone/);
 refuse("adresse", "vie-privee", { [rp]: repere({ texte: "Au 12 rue des Lilas" }) }, /postale/);

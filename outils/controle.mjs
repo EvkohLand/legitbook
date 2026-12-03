@@ -234,11 +234,10 @@ export const REGLES = {
         if (Math.min(m.width, m.height) < L.photoCoteMin || Math.max(m.width, m.height) > L.photoCoteMax) e.push(`${x.f} : taille ${m.width} x ${m.height} hors limites`);
         const b = readFileSync(x.p);
         if (b.readUInt32LE(4) + 8 !== b.length) e.push(`${x.f} : données ajoutées après l'image`);
-        for (let o = 12; o + 8 <= b.length; ) {
-          const c = b.toString("latin1", o, o + 4), n = b.readUInt32LE(o + 4);
-          if (!["VP8 ", "VP8L", "VP8X", "ALPH"].includes(c)) e.push(`${x.f} : bloc caché « ${c} »`);
-          o += 8 + n + (n % 2);
-        }
+        // One picture block, ending exactly at the end of the file: nowhere to hide anything.
+        const c = b.toString("latin1", 12, 16), n = b.readUInt32LE(16);
+        if (c !== "VP8 " && c !== "VP8L") e.push(`${x.f} : bloc caché « ${c} »`);
+        else if (20 + n + (n % 2) !== b.length) e.push(`${x.f} : données ajoutées après l'image`);
         await sharp(x.p, { limitInputPixels: 4e6 }).stats();
       } catch { e.push(`${x.f} : image illisible`); }
       const h = empreinte(x.p);
